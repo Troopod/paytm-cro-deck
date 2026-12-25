@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troopod x Paytm for Business: CRO</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500&family=Inter:wght@400;600;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0A0C;--s1:#111116;--s2:#17161E;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--ink:#F2F1F6;--soft:#D8D5E3;--mute:#9895A6;--dim:#66637A;--p:#8B6BF7;--p2:#B9A8FF;--ok:#5FD39B;--bad:#F07F6E;--bad2:#FFB4A8;--gold:#F3C55A;--r:18px;--nav:64px;--e:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y mandatory;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}p{margin:0}ul,ol{margin:0;padding:0;list-style:none}
+h1,h2,h3,h4{margin:0;font-weight:500;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(30px,min(3.6vw,6.2vh),58px);line-height:1.04}
+h3{font-size:clamp(18px,2.6vh,22px);line-height:1.2}
+.wrap{width:100%;max-width:1600px;margin:0 auto;padding:0 max(3.4vw,24px)}
+.pp{color:var(--p2)}.mute{color:var(--mute)}.bd{color:var(--bad2)}.gd{color:var(--ok)}
+.tag{font:clamp(13px,1.8vh,15px) "DM Mono",monospace;color:var(--p2);margin-bottom:clamp(8px,1.6vh,14px)}
+.lede{color:var(--mute);font-size:clamp(15px,2.1vh,18px);max-width:64ch;margin-top:clamp(8px,1.6vh,14px);line-height:1.45}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--s1)}
+.chip{display:inline-block;font-size:12px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;white-space:nowrap;color:var(--soft)}
+.chip.rc{border-color:rgba(185,168,255,.5);color:var(--p2)}
+.dash{flex:1 1 24px;min-width:14px;height:2px;background:repeating-linear-gradient(90deg,var(--p2) 0 5px,transparent 5px 10px);background-size:20px 2px;animation:mv 1.6s linear infinite}
+@keyframes mv{to{background-position:20px 0}}
+nav{position:fixed;inset:0 0 auto;z-index:10;background:rgba(10,10,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mark{display:flex;align-items:center;font-weight:600;letter-spacing:-.03em;font-size:18px;white-space:nowrap}
+.mark img{height:22px;width:auto;display:block}.sep{width:1px;height:20px;background:var(--line2);margin:0 14px}
+.mark span{color:var(--p2)}
+.count{font:13px "DM Mono",monospace;color:var(--mute);font-variant-numeric:tabular-nums}
+.rail{position:fixed;right:max(1.2vw,10px);top:50%;transform:translateY(-50%);z-index:10;display:grid;gap:10px}
+.rail a{display:block;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .35s var(--e)}
+.rail a.on{background:var(--p2);height:26px;border-radius:6px}
+.sbar{position:fixed;left:0;top:var(--nav);height:2px;z-index:11;background:linear-gradient(90deg,var(--p),var(--p2));width:0;transition:width .5s var(--e)}
+.screen{min-height:100vh;min-height:100dvh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav) + 3vh) 0 4vh;position:relative;overflow:hidden}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--e),transform .8s var(--e);transition-delay:calc(var(--d,0)*80ms)}
+.on .rv{opacity:1;transform:none}
+.glow{position:absolute;width:900px;height:620px;left:38%;top:-14%;background:radial-gradient(closest-side,rgba(139,107,247,.26),transparent);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-18%,14%) scale(1.15)}}
+.src{font:12px "DM Mono",monospace;color:var(--dim);margin-top:clamp(14px,2.6vh,24px);line-height:1.5}
+.num{font-family:"Geist","DM Sans",system-ui,sans-serif;font-weight:400;letter-spacing:-.035em;font-feature-settings:"tnum" 1}
+
+/* cover */
+.word{font-weight:600;letter-spacing:-.035em;line-height:.92;font-size:clamp(50px,min(7.6vw,12.5vh),136px);margin:0}
+.word .x{color:var(--p);font-weight:300;margin:0 .12em}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:clamp(16px,3vh,30px);padding-top:clamp(16px,3vh,28px);border-top:1px solid var(--line2)}
+.lead{font-size:clamp(19px,min(1.9vw,3.1vh),27px);line-height:1.3;letter-spacing:-.012em;max-width:34ch}
+.clock{justify-self:end;text-align:right}
+.clock .row{display:flex;align-items:baseline;gap:14px;justify-content:flex-end}
+.clock b{font-weight:400;font-size:clamp(48px,min(6.2vw,10vh),100px);letter-spacing:-.05em;line-height:.85}
+.clock b.to{color:var(--bad2)}.clock b.bm{color:var(--mute);font-size:clamp(28px,min(3.4vw,5.6vh),56px)}
+.clock i{font-style:normal;color:var(--mute);font-size:clamp(16px,2.4vh,22px)}
+.clock span{display:block;font-size:14px;color:var(--mute);margin-top:12px}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(22px,4.4vh,44px)}
+.gl{padding:clamp(14px,2.4vh,20px) 20px}
+.gl p{font:12px "DM Mono",monospace;color:var(--mute)}
+.gl b{display:block;font-weight:500;font-size:clamp(16px,2.4vh,20px);margin-top:6px;line-height:1.28}
+.gl.hi{border-color:rgba(139,107,247,.45);background:linear-gradient(170deg,#211A40,var(--s1) 70%)}
+.gl.hi b{color:var(--p2)}
+
+/* engine */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:clamp(24px,4.6vh,48px)}
+.node{position:relative;margin:0 9px;border-radius:var(--r);border:1px solid var(--line);background:var(--s1);padding:clamp(16px,2.4vh,22px) 18px;display:flex;flex-direction:column;min-height:clamp(250px,40vh,370px)}
+.node:first-child{margin-left:0}.node:last-child{margin-right:0}
+.node:not(:last-child)::after{content:"";position:absolute;right:-19px;top:50%;width:20px;height:2px;background:repeating-linear-gradient(90deg,var(--p2) 0 5px,transparent 5px 10px);background-size:20px 2px;animation:mv 1.6s linear infinite;z-index:2}
+.node .n{font:12px "DM Mono",monospace;color:var(--p2)}
+.node h3{font-size:clamp(20px,3vh,26px);margin-top:8px}
+.node h3 b{font-weight:500;color:var(--p2)}
+.node .d{color:var(--mute);font-size:14px;line-height:1.4;margin-top:8px}
+.node .v{margin-top:auto;padding-top:14px}
+.node.out{background:linear-gradient(170deg,#241B47,#14112A 70%);border-color:rgba(139,107,247,.5);box-shadow:0 24px 60px -30px rgba(139,107,247,.6)}
+.phone{height:clamp(130px,24vh,225px);border-radius:14px;border:1px solid var(--line2);background:#0C0C11;position:relative;overflow:hidden;padding:12px}
+.phone i{display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.1);margin-bottom:8px}
+.phone i:nth-child(1){width:60%;height:34px;background:rgba(139,107,247,.18)}.phone i:nth-child(2){width:80%}.phone i:nth-child(3){width:45%}.phone i:nth-child(4){width:70%}
+.phone em{position:absolute;left:12px;right:12px;bottom:12px;height:18px;border-radius:999px;background:var(--p);opacity:.7}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--p2);box-shadow:0 0 14px 3px rgba(185,168,255,.6)}
+.on .scan{animation:scan 3s ease-in-out infinite}
+@keyframes scan{0%{top:4%}50%{top:92%}100%{top:4%}}
+.tick{height:clamp(130px,24vh,225px);overflow:hidden;mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent,#000 15%,#000 85%,transparent)}
+.tick ul{display:grid;gap:6px}
+.on .tick ul{animation:roll 16s linear infinite}
+@keyframes roll{to{transform:translateY(-50%)}}
+.tick li{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--soft);background:var(--s2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;white-space:nowrap}
+.tick li span{overflow:hidden;text-overflow:ellipsis}
+.tick li b{font-weight:500}.tick .f{color:var(--bad)}.tick .p{color:var(--ok)}.tick .u{color:var(--gold)}
+.qs{display:grid;gap:7px}
+.qs span{font-size:13px;background:#15141C;border:1px solid var(--line);border-radius:10px 10px 10px 3px;padding:7px 11px;color:var(--soft);opacity:.45}
+.on .qs span{animation:ping2 10s infinite}.on .qs span:nth-child(2){animation-delay:2s}.on .qs span:nth-child(3){animation-delay:4s}.on .qs span:nth-child(4){animation-delay:6s}.on .qs span:nth-child(5){animation-delay:8s}
+@keyframes ping2{0%,100%{opacity:.45}10%,35%{opacity:1;border-color:var(--p2)}}
+.rcl{display:grid;gap:clamp(6px,1.1vh,9px)}
+.rcl div{display:grid;grid-template-columns:5.8em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:13px;color:var(--soft)}
+.rcl i{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.06);overflow:hidden}
+.rcl u{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--p),var(--p2));transition:width 1.1s var(--e);transition-delay:calc(var(--k)*90ms + .5s)}
+.on .rcl u{width:var(--w)}
+.rcl b{font:500 12px "DM Mono",monospace;color:var(--mute);text-align:right}
+.rcn{font:11px "DM Mono",monospace;color:var(--dim);margin-top:10px;line-height:1.4}
+.fx{display:grid;gap:7px}
+.fx li{display:flex;align-items:center;gap:8px;font-size:13px;color:#E7E4F2;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.fx li b{font:500 10.5px "DM Mono",monospace;padding:2px 6px;border-radius:5px;background:rgba(240,127,110,.18);color:var(--bad2);flex:none}
+.fx li b.p1{background:rgba(243,197,90,.16);color:var(--gold)}
+.strip{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin-top:clamp(20px,4vh,40px);font-size:clamp(14px,2vh,16px);color:var(--soft)}
+.strip>span{display:inline-flex;align-items:center;gap:8px}
+.strip .dash{flex:0 0 40px}
+.loop{width:20px;height:20px;flex:none}
+.on .loop{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* proof */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(24px,4.6vh,48px)}
+.case{border:1px solid var(--line);border-radius:22px;background:linear-gradient(170deg,#17142A,var(--s1) 60%);padding:clamp(20px,3.4vh,32px) clamp(20px,2.4vw,34px);display:flex;flex-direction:column}
+.ch2{display:flex;align-items:center;gap:14px}
+.ch2 .lg{flex:none;width:46px;height:46px;border-radius:50%}
+.ch2 .frw{display:flex;flex-direction:column;gap:9px;padding:4px 0}
+.ch2 .frw img{height:clamp(15px,2.2vh,19px);width:auto;align-self:flex-start}
+.ch2 b{display:block;font-weight:500;font-size:clamp(18px,2.6vh,22px)}
+.ch2 small{display:block;color:var(--mute);font-size:13.5px}
+.ch2 .mth{margin-left:auto;font:12px "DM Mono",monospace;color:var(--p2);border:1px solid rgba(185,168,255,.4);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.scope{font:12.5px "DM Mono",monospace;color:var(--mute);margin-top:clamp(14px,2.6vh,24px)}
+.hs{margin-top:6px}
+.hs b{display:block;font-family:"Geist","DM Sans",sans-serif;font-weight:400;letter-spacing:-.04em;font-size:clamp(56px,11vh,104px);line-height:.95;color:var(--ok)}
+.hs span{font-size:clamp(16px,2.3vh,19px);color:var(--soft)}
+.ss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:clamp(14px,2.6vh,24px);padding-top:clamp(12px,2.2vh,20px);border-top:1px solid var(--line)}
+.ss b{display:block;font-family:"Geist","DM Sans",sans-serif;font-weight:400;letter-spacing:-.03em;font-size:clamp(28px,4.8vh,42px);line-height:1;color:var(--ok)}
+.ss span{font-size:14px;color:var(--mute)}
+.chg{display:flex;flex-wrap:wrap;gap:6px;margin-top:clamp(14px,2.6vh,22px)}
+.chg span{font-size:13px;color:var(--soft);background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.cf{font:11.5px "DM Mono",monospace;color:var(--dim);margin-top:auto;padding-top:clamp(12px,2.2vh,18px)}
+
+/* narrowing */
+.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:clamp(22px,4vh,40px)}
+.phases span{font:12.5px "DM Mono",monospace;color:var(--p2);padding-bottom:8px;border-bottom:1px solid rgba(185,168,255,.35)}
+.phases span:first-child{color:var(--ok);border-color:rgba(95,211,155,.4)}
+.nar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:clamp(14px,2.6vh,24px);align-items:end}
+.ns{display:flex;flex-direction:column}
+.ns .lv b{display:block;font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:clamp(34px,6vh,58px);letter-spacing:-.05em;line-height:.95}
+.ns .lv span{display:block;font-size:14px;color:var(--soft);margin-top:6px;line-height:1.3;min-height:3.9em}
+.ns .bar{margin-top:12px;height:var(--h);border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,rgba(139,107,247,.55),rgba(139,107,247,.12));border:1px solid rgba(185,168,255,.35);transform-origin:bottom;transform:scaleY(.05);transition:transform 1.1s var(--e);transition-delay:calc(var(--k)*110ms + .2s)}
+.on .ns .bar{transform:none}
+.ns.data .bar{background:repeating-linear-gradient(135deg,rgba(95,211,155,.16) 0 8px,rgba(95,211,155,.05) 8px 16px);border-color:rgba(95,211,155,.4)}
+.ns.data .lv b{color:var(--ok)}
+.ns.end .bar{background:linear-gradient(180deg,#9B80FA,#6A47E6);border-color:#C9B8FF;box-shadow:0 20px 50px -20px rgba(139,107,247,.9)}
+.ns.end .lv b{color:var(--p2)}
+.stack{margin-top:clamp(22px,4vh,38px)}
+.stack .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:var(--mute)}
+.stack .hd b{color:var(--ink);font-weight:500}
+.sbar2{display:flex;height:16px;border-radius:9px;overflow:hidden;margin-top:10px;background:rgba(255,255,255,.05)}
+.sbar2 i{display:block;height:100%;width:0;transition:width 1.2s var(--e);transition-delay:.6s}
+.on .sbar2 i{width:var(--w)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:13.5px;color:var(--soft)}
+.leg span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.leg b{font-weight:500;color:var(--ink)}
+
+/* benchmark bars */
+.bm{margin-top:clamp(22px,4vh,40px);display:grid;gap:clamp(14px,2.6vh,24px)}
+.bmr{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:20px;align-items:center}
+.bmr .l b{display:block;font-weight:500;font-size:clamp(16px,2.3vh,19px)}
+.bmr .l span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.bt{position:relative;height:clamp(30px,5vh,40px);border-radius:10px;background:rgba(255,255,255,.05);margin-top:18px}
+.bt u{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;transition:width 1.1s var(--e);transition-delay:calc(var(--k)*120ms + .3s)}
+.on .bt u{width:var(--w)}
+.bmr.g .bt u{background:linear-gradient(90deg,rgba(95,211,155,.5),var(--ok))}
+.bmr.r .bt u{background:linear-gradient(90deg,rgba(240,127,110,.5),var(--bad))}
+.bt s{position:absolute;top:-20px;bottom:-5px;left:var(--b);border-left:2px dashed #fff;text-decoration:none}
+.bt s em{position:absolute;top:-3px;left:7px;font:normal 11.5px "DM Mono",monospace;color:#fff;white-space:nowrap}
+.bt s.lf em{left:auto;right:7px}
+.bt small{position:absolute;right:10px;top:50%;transform:translateY(-50%);font:11px "DM Mono",monospace;color:var(--dim)}
+.bmr .v{text-align:right}
+.bmr .v b{display:block;font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:clamp(28px,4.6vh,42px);letter-spacing:-.04em;line-height:1}
+.bmr.g .v b{color:var(--ok)}.bmr.r .v b{color:var(--bad2)}
+.bmr .v span{font:12px "DM Mono",monospace;color:var(--mute)}
+.legend{display:flex;gap:18px;justify-content:flex-end;font:12px "DM Mono",monospace;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i.d{width:0;height:12px;border-left:2px dashed #fff;border-radius:0}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(22px,4vh,40px)}
+.sd{padding:clamp(14px,2.4vh,20px) 20px}
+.sd b{font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:clamp(30px,5vh,46px);letter-spacing:-.045em;line-height:1;display:block;color:var(--bad2)}
+.sd p{color:var(--mute);font-size:14.5px;margin-top:8px}
+
+/* findings grid */
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(22px,4vh,40px)}
+.fc{padding:clamp(16px,2.6vh,22px) 22px;display:flex;flex-direction:column}
+.fc .k{font:12px "DM Mono",monospace;color:var(--bad2)}
+.fc>b{display:block;font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:clamp(30px,5vh,44px);letter-spacing:-.04em;line-height:1;margin-top:8px;color:var(--bad2)}
+.fc h4{font-weight:500;font-size:clamp(16px,2.3vh,19px);margin-top:10px;line-height:1.3}
+.fc p{color:var(--mute);font-size:14px;margin-top:6px;line-height:1.45}
+.fc .s{margin-top:auto;padding-top:10px;font:11.5px "DM Mono",monospace;color:var(--dim)}
+.fc.box{border:1px dashed rgba(240,127,110,.45);background:rgba(240,127,110,.04)}
+.fc.box .bbox{display:flex;align-items:center;gap:8px;margin:12px 0 6px}
+.fc.box .bbox .kk{flex:none;font-size:13px;border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
+.gk{position:relative;flex:none;display:grid;gap:5px;padding:10px;border-radius:12px;border:1px dashed rgba(240,127,110,.5);background:rgba(240,127,110,.05)}
+.gk span{font-size:12px;padding:4px 10px;border-radius:7px;background:var(--s2);border:1px solid var(--line);filter:blur(2.2px);opacity:.7}
+.gk u{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none;font-weight:300;font-size:38px;color:var(--bad2)}
+.fc .need{color:var(--p2);font-weight:500;margin-top:8px}
+
+/* product bars */
+.pb{margin-top:clamp(22px,4vh,40px);display:grid;gap:clamp(8px,1.5vh,13px)}
+.pr{display:grid;grid-template-columns:minmax(0,21em) minmax(0,1fr) 5em;gap:18px;align-items:center}
+.pr .l b{display:block;font-weight:500;font-size:clamp(15px,2.1vh,17px)}
+.pr .l span{display:block;font:12px "DM Mono",monospace;color:var(--mute);margin-top:2px}
+.pt{position:relative;height:clamp(18px,3vh,24px);border-radius:7px;background:rgba(255,255,255,.05)}
+.pt u{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:7px;background:var(--bad);transition:width 1s var(--e);transition-delay:calc(var(--k)*90ms + .3s)}
+.pr.n .pt u{background:rgba(255,255,255,.3)}
+.on .pt u{width:var(--w)}
+.pt s{position:absolute;top:-5px;bottom:-5px;left:88%;border-left:2px dashed #fff}
+.pr>b{font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:clamp(20px,3vh,26px);text-align:right;color:var(--bad2)}
+.pr.n>b{color:var(--soft)}
+
+/* venice */
+.vz{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2.2vw,28px);margin-top:clamp(22px,4vh,40px);align-items:stretch}
+.vc{padding:clamp(18px,3vh,28px) 24px}
+.vc .hd{font-weight:500;font-size:clamp(16px,2.3vh,19px);margin-bottom:14px}
+.vc .hd small{display:block;font:12px "DM Mono",monospace;color:var(--mute);margin-top:4px;font-weight:400}
+.vr{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.vr .l b{display:block;font-weight:500;font-size:15px}
+.vr .l span{display:block;font:12px "DM Mono",monospace;color:var(--mute);margin-top:2px}
+.vr i{display:block;height:20px;border-radius:6px;background:rgba(255,255,255,.05);overflow:hidden}
+.vr u{display:block;height:100%;width:0;border-radius:6px;transition:width 1s var(--e);transition-delay:calc(var(--k)*120ms + .3s)}
+.on .vr u{width:var(--w)}
+.vr.r u{background:var(--bad)}.vr.g u{background:var(--ok)}
+.vr>b{font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:22px;text-align:right}
+.vr.r>b{color:var(--bad2)}.vr.g>b{color:var(--ok)}
+.vs3{display:grid;gap:12px}
+.vs3 .card{padding:clamp(14px,2.4vh,20px) 22px}
+.vs3 b{display:block;font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:clamp(28px,4.6vh,42px);letter-spacing:-.04em;line-height:1;color:var(--bad2)}
+.vs3 p{color:var(--mute);font-size:14px;margin-top:6px}
+.go{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;padding:clamp(14px,2.4vh,20px) 22px;border-radius:var(--r);border:1px solid transparent;background:linear-gradient(160deg,#3A2B74,#1D1640 60%,#15122A) padding-box,linear-gradient(140deg,#C9B8FF,#8B6BF7 40%,rgba(139,107,247,.2) 70%,#B9A8FF) border-box}
+.go b{font-weight:500;font-size:clamp(16px,2.3vh,19px)}.go small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.go span{flex:none;font:500 14px "DM Mono",monospace;color:#fff;background:var(--p);border-radius:999px;padding:8px 16px}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,28px);margin-top:clamp(18px,3.4vh,36px)}
+.pl{padding:clamp(16px,2.6vh,24px) 24px}
+.pl .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.pl .hd h3{font-size:clamp(22px,3.4vh,30px)}
+.pl .hd span{font:12px "DM Mono",monospace;color:var(--mute)}
+.fl{display:grid;gap:clamp(4px,.8vh,7px)}
+.fl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:clamp(14px,1.9vh,15.5px);padding:clamp(5px,1vh,8px) 12px;border:1px solid var(--line);border-radius:10px}
+.fl li>b{font:500 12px "DM Mono",monospace;color:var(--p2)}
+.fl li.grp{display:block;border:0;padding:6px 2px 0;font:12px "DM Mono",monospace;color:var(--p2)}
+.fl li.grp:first-child{padding-top:0}
+.pl.us{background:linear-gradient(170deg,#1E1838,#111116 70%);border-color:rgba(139,107,247,.35)}
+.abt{display:grid;gap:10px}
+.ab{border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vh,16px) 16px;background:rgba(255,255,255,.02)}
+.ab .id{font:500 12px "DM Mono",monospace;color:var(--p2)}
+.ab h4{margin:4px 0 0;font-weight:500;font-size:clamp(16px,2.4vh,19px);letter-spacing:-.01em}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin-top:clamp(8px,1.4vh,12px)}
+.vs>div{border-radius:10px;padding:8px 12px;background:var(--s2);border:1px solid var(--line)}
+.vs>div.nw{border-color:rgba(139,107,247,.5);background:rgba(139,107,247,.12)}
+.vs p{font:11.5px "DM Mono",monospace;color:var(--mute)}
+.vs .nw p{color:var(--p2)}
+.vs span{display:block;font-size:13.5px;color:var(--soft);margin-top:3px;line-height:1.35}
+.vs i{align-self:center;font:12px "DM Mono",monospace;color:var(--dim);font-style:normal}
+.mm{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:8px}
+.mm .seen{font:11.5px "DM Mono",monospace;color:var(--ok);white-space:nowrap}
+.hero-note{margin-top:12px;font-size:13.5px;color:var(--soft);line-height:1.45;padding:10px 14px;border-radius:12px;border:1px dashed rgba(185,168,255,.35)}
+
+.fl-g{font:12px "DM Mono",monospace;color:var(--p2);margin:12px 0 6px 2px}.fl-g span{color:var(--dim);margin-left:8px}.fl.two{grid-template-columns:1fr 1fr}.fl.two li{grid-template-columns:26px minmax(0,1fr);font-size:clamp(13px,1.8vh,14.5px)}
+#s10 .com{margin-top:clamp(14px,2.6vh,28px)}#s10 .ask p{font-size:13px}#s10 .ask{padding:clamp(12px,2vh,18px) 18px}
+@media (max-width:900px){.fl.two{grid-template-columns:1fr}}
+.abh{display:flex;gap:10px;align-items:baseline}.abh .id{flex:none}.ln{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;color:var(--soft)}.ln span{padding:5px 10px;border-radius:8px;background:var(--s2);border:1px solid var(--line)}.ln span.nw{border-color:rgba(139,107,247,.5);background:rgba(139,107,247,.12);color:#fff}.ln i{font:12px "DM Mono",monospace;color:var(--dim);font-style:normal}
+.vc{display:flex;flex-direction:column}.vnote{margin-top:auto;padding-top:16px;color:var(--mute);font-size:14px;line-height:1.5}
+.fl.two li small{display:block;font:11.5px "DM Mono",monospace;color:var(--bad2);margin-top:2px}
+
+/* venice native */
+.vx{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:clamp(20px,3vw,44px);margin-top:clamp(14px,2.4vh,24px);align-items:start}
+.vph{border-radius:34px;border:1px solid var(--line2);background:#000;padding:8px;box-shadow:0 30px 70px -30px rgba(139,107,247,.6)}
+.vscreen{background:#fff;border-radius:27px;padding:10px 10px 12px;color:#1C1A17;font-family:Roboto,sans-serif}
+.vscreen button{font-family:inherit}
+.vscr{height:calc(100vh - var(--nav) - clamp(280px,34vh,320px));min-height:320px;overflow-y:auto;scroll-behavior:smooth;margin:0 -4px;padding:0 4px;overscroll-behavior:contain}
+.vsec{position:relative;padding:12px 14px;border-radius:14px;outline:3px solid transparent;outline-offset:-3px;opacity:.45;transition:opacity .25s,outline-color .25s;cursor:pointer}
+.vsec .vin{display:flex;flex-direction:column;gap:9px}
+.vsec:not(:first-child) .vin>:first-child{padding-right:36px}
+.vsec.on{opacity:1;outline-color:var(--p);cursor:default}
+.vpin{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:16px;border:2px solid #fff;background:#8A857D;color:#fff;font:600 13px "DM Mono",monospace;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;z-index:2}
+.vsec.on .vpin{background:var(--p)}
+.vscreen .spec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.vscreen .spec div{background:#F7F7F7;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.35;color:#333}
+.vscreen .spec b{display:block;font-size:13px;color:#1C1A17}
+.vscreen .spec i{font-style:normal;color:#9A948B}
+.vscreen .ok{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.4;color:#222}
+.vscreen .ok svg{flex:none;margin-top:1px}
+.vscreen .thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vscreen .thumbs div{position:relative;border:1px solid #E3E0DA;border-radius:8px;overflow:hidden;background:#fff}
+.vscreen .thumbs img{display:block;width:100%;height:56px;object-fit:cover}
+.vscreen .thumbs .on{outline:2px solid #BE2C3F;outline-offset:-2px}
+.vscreen .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.vscreen .play span{width:26px;height:26px;border-radius:13px;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center}
+.vscreen img{max-width:100%}
+.vside{display:flex;flex-direction:column;gap:12px;min-height:0}
+.vdots{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vdots button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:var(--s1);color:var(--soft);font:500 14px "DM Mono",monospace;cursor:pointer;transition:all .2s}
+.vdots button.on{background:var(--p);border-color:var(--p);color:#fff}
+.vdots span{font:12.5px "DM Mono",monospace;color:var(--mute);margin-left:6px}
+.vcard{padding:clamp(16px,2.6vh,24px) clamp(18px,2vw,28px);max-height:calc(100vh - var(--nav) - clamp(270px,32vh,310px));overflow-y:auto}
+.vcard .k{font:12px "DM Mono",monospace;color:var(--p2)}
+.vcard .st{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:12px;margin:6px 0 12px;border-bottom:1px solid var(--line)}
+.vcard .st b{font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:clamp(34px,5.6vh,52px);letter-spacing:-.04em;line-height:1;color:var(--bad2)}
+.vcard .st span{font-size:14px;color:var(--mute);max-width:34ch;line-height:1.4}
+.vcard h3{font-size:clamp(20px,3vh,26px);margin-bottom:10px}
+.vcard .bl{font-size:14.5px;line-height:1.5;color:var(--soft);margin-top:10px}
+.vcard .bl.n{color:var(--mute)}
+.vcard .bl i{display:block;font:normal 11.5px "DM Mono",monospace;color:var(--p2);margin-bottom:2px}
+.vcard .prop{margin-top:12px;font-size:13px;color:var(--gold);background:rgba(243,197,90,.08);border:1px solid rgba(243,197,90,.3);border-radius:10px;padding:8px 12px;line-height:1.45}
+.vcard .tb{margin-top:12px;font-size:13.5px;color:var(--soft);background:rgba(95,211,155,.07);border:1px solid rgba(95,211,155,.3);border-radius:12px;padding:10px 14px;line-height:1.45}
+.vcard .tb i{display:block;font:normal 11.5px "DM Mono",monospace;color:var(--ok);margin-bottom:3px}
+.vnav{display:flex;gap:10px}
+.vnav button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);color:var(--soft);font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.vnav .nx{background:var(--p);border-color:var(--p);color:#fff}
+.vhd{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:end}.vhd .lede{margin-top:0}
+@media (max-width:900px){.vhd,.vx{grid-template-columns:minmax(0,1fr)}.vph{max-width:380px;margin:0 auto;width:100%}.vscr{height:60vh}.vcard{max-height:none}}
+/* asks */
+.com{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(16px,2.2vw,28px);margin-top:clamp(24px,4.6vh,48px);align-items:stretch}
+.asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ask{padding:clamp(14px,2.4vh,20px) 20px}
+.ask .n{font:500 12px "DM Mono",monospace;color:var(--p2)}
+.ask h4{font-weight:500;font-size:clamp(16px,2.3vh,19px);margin-top:4px}
+.ask p{color:var(--mute);font-size:13.5px;margin-top:5px;line-height:1.45}
+.steps{padding:clamp(20px,3.4vh,30px) 24px;display:flex;flex-direction:column}
+.steps .lab{font:12.5px "DM Mono",monospace;color:var(--p2);margin-bottom:14px}
+.steps ol{display:grid;gap:clamp(12px,2.2vh,18px);counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;font-size:16px}
+.steps li::before{content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--p);font:500 13px "DM Mono",monospace}
+.steps .fine{font-size:13px;color:var(--mute);margin-top:auto;padding-top:18px;line-height:1.45}
+
+/* pilot + commercials */
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(18px,3.2vh,34px)}
+.oc{padding:clamp(16px,2.8vh,26px) clamp(18px,2vw,28px);display:flex;flex-direction:column}
+.oc.hi{border-color:rgba(139,107,247,.5);background:linear-gradient(170deg,#241B47,#14112A 70%);box-shadow:0 24px 60px -30px rgba(139,107,247,.6)}
+.oc .lb{font:12px "DM Mono",monospace;color:var(--p2)}
+.oc h3{font-size:clamp(21px,3.2vh,28px);margin-top:6px}
+.oc .pr2{margin-top:clamp(8px,1.6vh,14px);font-family:"Geist","DM Sans",sans-serif;font-weight:400;font-size:clamp(30px,5vh,46px);letter-spacing:-.04em;line-height:1}
+.oc .pr2 small{font:13px "DM Mono",monospace;color:var(--mute);letter-spacing:0;margin-left:6px}
+.oc .pn{font-size:14px;color:var(--soft);margin-top:8px;line-height:1.4}
+.stp{display:grid;gap:clamp(5px,.9vh,8px);margin-top:clamp(12px,2.2vh,20px);padding-top:clamp(12px,2.2vh,18px);border-top:1px solid var(--line)}
+.stp li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;font-size:clamp(14px,1.9vh,15.5px);padding:clamp(5px,1vh,8px) 12px;border:1px solid var(--line);border-radius:10px}
+.stp li>b{font:500 12px "DM Mono",monospace;color:var(--p2)}
+.stp li>span small{color:var(--mute);font-size:13px;margin-left:8px}
+.stp li>i{font:normal 11.5px "DM Mono",monospace;color:var(--ok);white-space:nowrap}
+.stp li.off{opacity:.42}.stp li.off>i{color:var(--dim)}
+.roi{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(18px,3.2vh,34px);align-items:stretch}
+.rt{padding:clamp(12px,2.2vh,20px) clamp(14px,1.6vw,22px)}
+.rr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,.95fr);gap:12px;align-items:center;padding:clamp(10px,1.9vh,15px) 12px;border:1px solid transparent;border-top-color:var(--line);font-size:clamp(14px,2vh,16px);color:var(--soft)}
+.rr.h{border-top-color:transparent;font:12px "DM Mono",monospace;color:var(--mute);padding-top:2px}
+.rr>b{font-weight:500;color:var(--ink)}
+.rr .x{font-family:"Geist","DM Sans",sans-serif;font-size:clamp(19px,3vh,26px);letter-spacing:-.03em;color:var(--ok);text-align:right;white-space:nowrap}
+.rr.h span:last-child{text-align:right}
+.rr.mid{background:rgba(139,107,247,.12);border-color:rgba(139,107,247,.45);border-radius:12px}
+.rr.mid+.rr{border-top-color:transparent}
+.rn{font:12px "DM Mono",monospace;color:var(--dim);margin-top:12px;line-height:1.5}
+.tm{padding:clamp(16px,2.8vh,24px) 22px;display:flex;flex-direction:column}
+.tm .lab{font:12.5px "DM Mono",monospace;color:var(--p2);margin-bottom:6px}
+.tm li{padding:clamp(9px,1.7vh,13px) 0;border-top:1px solid var(--line);font-size:clamp(14px,1.9vh,15px);color:var(--soft);line-height:1.4}
+.tm li:first-child{border-top:0}
+.tm li b{display:block;font:12px "DM Mono",monospace;color:var(--mute);font-weight:400;margin-bottom:3px}
+.gs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(24px,4.6vh,48px);counter-reset:g}
+.g1{position:relative;padding:clamp(16px,2.8vh,24px) 18px;display:flex;flex-direction:column;min-height:clamp(150px,24vh,220px)}
+.g1::before{counter-increment:g;content:counter(g);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--s2);border:1px solid var(--line2);font:500 13px "DM Mono",monospace;color:var(--p2)}
+.g1 h4{font-weight:500;font-size:clamp(17px,2.5vh,20px);margin-top:auto;padding-top:16px;line-height:1.25}
+.g1 p{color:var(--mute);font-size:13.5px;margin-top:6px;line-height:1.4}
+.g1.go2{border-color:rgba(139,107,247,.5);background:linear-gradient(170deg,#241B47,#14112A 70%);box-shadow:0 24px 60px -30px rgba(139,107,247,.6)}
+.g1.go2::before{background:var(--p);border-color:var(--p);color:#fff}
+@media (max-width:1100px){.gs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dk{display:inline-flex;align-items:center;gap:8px;margin-top:clamp(14px,2.6vh,24px);font:500 14px "DM Sans",sans-serif;color:#fff;background:var(--p);border-radius:999px;padding:9px 18px;transition:background .2s}
+.dk:hover{background:#7A58F2}
+.dk.ghost{background:transparent;border:1px solid rgba(185,168,255,.5);color:var(--p2)}
+@media (min-width:901px){.oc .pn{min-height:2.9em}}
+@media (max-width:900px){.go{flex-direction:column;align-items:flex-start}.ch2{flex-wrap:wrap}.ch2 .mth{margin-left:0}}
+@media (max-width:560px){.rr{gap:6px;padding:9px 6px;font-size:13px}.rr.h{font-size:10.5px}.rr .x{font-size:18px}.rt{padding:10px 8px}}
+@media (max-width:900px){.opt,.roi,.gs{grid-template-columns:minmax(0,1fr)}.g1{min-height:0}}
+
+@media (min-width:901px) and (max-height:800px){
+ .stp li>span small{display:none}.stp{gap:4px;margin-top:10px;padding-top:10px}.stp li{padding:4px 12px}.oc{padding:16px 22px}.opt{margin-top:16px}
+ h2{font-size:clamp(28px,5.6vh,46px)}.tag{margin-bottom:6px}
+ .node{min-height:0}.glance{margin-top:20px}.ns .lv span{min-height:0}
+ .fc p{font-size:13px}.pb{gap:6px}.ask p{display:none}
+}
+@media (max-width:1100px){
+ .pipe{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.node:nth-child(3)::after{display:none}.node{margin:0 8px!important;min-height:0}
+ .nar{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}.phases{display:none}
+ .fg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+ html{scroll-snap-type:none}
+ .screen{padding-top:calc(var(--nav) + 32px);padding-bottom:64px}
+ .hero,.plan,.com,.asks,.vz,.cases,.ss{grid-template-columns:minmax(0,1fr)}
+ .clock{justify-self:start;text-align:left}.clock .row{justify-content:flex-start}
+ .glance,.side,.fg{grid-template-columns:minmax(0,1fr)}
+ .pipe{grid-template-columns:minmax(0,1fr)}.node{margin:0 0 14px!important}
+ .node:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-15px;width:2px;height:14px;background:var(--p2)}.node:nth-child(3)::after{display:block}
+ .nar{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bmr{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.bmr .bt{grid-column:1/-1;grid-row:2}.bmr .v{grid-row:1;grid-column:2}
+ .pr{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.pr .pt{grid-column:1/-1;grid-row:2}.pr>b{grid-row:1;grid-column:2}
+ .vr{grid-template-columns:minmax(0,1fr) auto}.vr i{grid-column:1/-1;grid-row:2}.vr>b{grid-row:1;grid-column:2}
+ .legend{justify-content:flex-start}
+ .rail,.count{display:none}
+}
+@media (max-width:560px){.word{font-size:clamp(26px,8.4vw,42px)}.mark .mute{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.ns .bar{transform:none}}
+
+/* paytm deck */
+#sp .st.n{font-weight:500}#sp .st.x{--c:var(--p2);color:var(--soft)}#sp .st.u{--c:var(--gold)}#sp .lede{max-width:none;margin-top:6px}#sp .pq3{margin-top:clamp(12px,2.2vh,22px)}
+#s1 .word{font-size:clamp(40px,min(6.3vw,11vh),112px)}
+.clock span{max-width:36ch;margin-left:auto}
+.mx{margin-top:clamp(14px,2.6vh,26px);padding:6px 18px}
+.mx .r{display:grid;grid-template-columns:26px minmax(0,1.35fr) repeat(3,minmax(0,1fr));gap:14px;align-items:center;padding:clamp(3px,.72vh,7px) 0;border-top:1px solid var(--line);font-size:clamp(13px,1.75vh,15.5px)}
+.mx .r.h{border-top:0;font:12px "DM Mono",monospace;color:var(--mute)}
+.mx .r>i{font:12px "DM Mono",monospace;color:var(--p2);font-style:normal}
+.st{display:flex;align-items:center;gap:8px;font-size:clamp(12.5px,1.65vh,14px);color:var(--soft)}
+.st::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.st.a{--c:var(--ok);color:var(--ok)}.st.p{--c:var(--gold)}.st.e{--c:#6FC3F0}.st.u{--c:var(--p2)}.st.n{--c:var(--bad);color:var(--bad2)}.st.x{--c:#4A475A;color:var(--mute)}
+.shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);margin-top:clamp(16px,3vh,32px)}
+.shot figure{margin:0}.fr{border:1px solid var(--line2);border-radius:20px;background:#000;padding:6px}
+.in{position:relative;border-radius:15px;overflow:hidden}.kx em{flex:none}.in img{display:block;width:100%;height:auto}
+.pin{position:absolute;border:3px solid var(--p);border-radius:10px;box-shadow:0 0 0 2000px rgba(10,10,12,.28)}
+.cap{margin-top:12px}.cap b{display:flex;gap:9px;font-weight:500;font-size:clamp(15px,2vh,17.5px);line-height:1.25}
+.cap b i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--p);display:grid;place-items:center;font:500 12px "DM Mono",monospace;font-style:normal}
+.cap q{quotes:none;display:block;color:var(--p2);font-size:14px;margin-top:7px;line-height:1.35}
+.cap p{color:var(--mute);font-size:13.5px;margin-top:5px;line-height:1.4}
+.ct{margin-top:clamp(18px,3.4vh,34px);padding:4px 20px}
+.ct .r{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,1.9fr);gap:22px;padding:clamp(10px,1.9vh,17px) 0;border-top:1px solid var(--line);font-size:clamp(14px,1.95vh,16.5px);line-height:1.4}
+.ct .r.h{border:0;font:12px "DM Mono",monospace;color:var(--mute);padding-bottom:6px}
+.ct .r b{font-weight:500}.ct .r .now{color:var(--bad2)}.ct .r .now.k{color:var(--soft)}.ct .r .ot{color:var(--soft)}.ct .ot em{font-style:normal;color:var(--ok);font-weight:500}
+.vscreen{font-family:"Inter",Roboto,sans-serif}
+.vscreen .hx{display:flex;align-items:center;justify-content:space-between;padding:10px 6px 12px;border-bottom:1px solid #E8EDF3;margin-bottom:8px}
+.vscreen .hx b{font-size:15px;color:#002970}.vscreen .lg{display:flex;border:1px solid #CFE3F2;border-radius:999px;font-size:12px;overflow:hidden}.lg span{padding:5px 10px;color:#33506F}.lg span:first-child{background:#002970;color:#fff}
+.vsec h5,.pf h5{margin:0;font-size:18px;line-height:1.25;font-weight:700;color:#101010}
+.opts{display:grid;gap:8px}.op{display:flex;align-items:center;gap:12px;border:1.5px solid #D6E2EE;border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600;color:#101010;background:#fff}.op small{display:block;font-weight:400;font-size:12px;color:#5A6B7E;margin-top:2px}.op.on{border-color:#00BAF2;background:#F0FBFF}
+.op img{width:44px;height:44px;object-fit:contain;border-radius:8px;flex:none;background:#F7F9FC}.op .gl2{width:44px;height:44px;border-radius:8px;background:#EAF7FD;display:grid;place-items:center;flex:none}
+.kv{display:grid;gap:0;border:1px solid #E3EAF2;border-radius:12px;overflow:hidden}.kv div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 12px;color:#222;border-top:1px solid #EDF1F6}.kv div:first-child{border:0}.kv i{font-style:normal;color:#7D8B9B;text-align:right}
+.li{display:flex;gap:9px;font-size:13.5px;line-height:1.4;color:#222}.li>span:first-child{flex:none;width:21px;height:21px;border-radius:50%;background:#E3F6FE;color:#002970;font-size:12px;font-weight:700;display:grid;place-items:center}
+.sm{font-size:12px;color:#5A6B7E;line-height:1.4}.cta{display:block;background:#002970;color:#fff;border-radius:999px;text-align:center;font-weight:700;font-size:14.5px;padding:12px}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tl div{background:#F0FBFF;border-radius:10px;padding:9px;font-size:12.5px;font-weight:600;color:#101010}.tl i{display:block;font-style:normal;font-weight:400;color:#7D8B9B;margin-top:3px;font-size:11.5px}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) clamp(110px,10vw,150px);gap:22px;align-items:start}.cg figure{margin:0}.cg img{display:block;width:100%;border-radius:12px;border:1px solid var(--line2)}.cg figcaption{font:11.5px "DM Mono",monospace;color:var(--mute);margin-bottom:6px}
+.vcard h3{margin:4px 0 6px}.vcard .q{color:var(--p2);font-size:15px}.vcard .bl{margin-top:clamp(7px,1.25vh,12px);font-size:clamp(13.5px,1.8vh,15px)}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(14px,2.6vh,26px)}
+.rp{padding:clamp(14px,2.2vh,20px) 20px}.rp .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:12px}.rp .hd span{font:12px "DM Mono",monospace;color:var(--mute)}
+.rg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:16px;align-items:start}
+.lbl{font:12px "DM Mono",monospace;color:var(--mute);margin-bottom:7px}.lbl.g{color:var(--ok)}
+.rg .fr{border-radius:18px}.pf{background:#fff;border-radius:13px;padding:14px;color:#101010;font-family:"Inter",Roboto,sans-serif;display:grid;gap:9px}
+.pf .bx{position:relative;border-radius:10px;outline:2px solid var(--p);outline-offset:4px;display:grid;gap:7px;margin:4px 0}
+.pf .bx{padding-right:13px}.pf .bx>u{position:absolute;right:-14px;top:-14px;width:24px;height:24px;border-radius:50%;background:var(--p);color:#fff;text-decoration:none;font:500 12px "DM Mono",monospace;display:grid;place-items:center}
+.fd label{display:block;font-size:11.5px;font-weight:600;color:#33506F;margin-bottom:3px}.fd span{display:block;border:1px solid #CBD6E2;border-radius:8px;height:30px;font-size:12.5px;color:#7D8B9B;padding:6px 10px}
+.nt{display:grid;gap:7px;margin-top:14px}.rg .now .in{max-height:clamp(170px,27vh,270px)}.rg .now .in.b img{margin-top:-32%}.nt li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;font-size:13.5px;line-height:1.4;color:var(--soft)}.nt li>i{width:22px;height:22px;border-radius:50%;background:var(--p);display:grid;place-items:center;font:500 12px "DM Mono",monospace;font-style:normal;color:#fff}
+.need2{margin-top:12px;font-size:13px;color:var(--gold);line-height:1.45}
+.ln2{margin-top:clamp(16px,3vh,30px);display:grid;gap:clamp(10px,1.8vh,16px)}
+.lane{padding:clamp(12px,2.1vh,20px) 22px;display:grid;grid-template-columns:minmax(0,12.5em) minmax(0,1fr) minmax(0,13.5em);gap:8px 22px;align-items:center}
+.lane>div:first-child{grid-row:span 2}.lane h4{font-size:clamp(17px,2.4vh,20px)}.lane small{display:block;color:var(--mute);font-size:13.5px;margin-top:4px}
+.fl2{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px;font-size:clamp(13px,1.8vh,15px)}.fl2 em{font:12px "DM Mono",monospace;color:var(--mute);width:5.8em;font-style:normal}.fl2 span{border:1px solid var(--line2);background:var(--s2);border-radius:9px;padding:6px 11px}.fl2 i{font-style:normal;color:var(--mute);font-size:12.5px}
+.fl2.nw em{color:var(--ok)}.fl2.nw span{border-color:rgba(139,107,247,.55);background:rgba(139,107,247,.13)}
+.lane .cn{font-size:14px;color:var(--mute);line-height:1.35}.lane .cn.nw{color:var(--ok)}
+.fl li>span small{display:block;color:var(--mute);font-size:13px}
+.dl{display:grid;gap:clamp(7px,1.3vh,11px);margin-top:4px}.dl li{font-size:clamp(14px,1.9vh,15.5px);line-height:1.4;color:var(--soft);padding-left:18px;position:relative}.dl li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--p2)}
+.nx2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(20px,3.8vh,40px)}.nx2 .gs{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}.nx2 .g1{min-height:clamp(140px,23vh,210px)}.nx2 .dt{padding:clamp(18px,3vh,28px) 24px}.nx2 .dt h3{margin-bottom:14px}
+.ctc{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:clamp(16px,3vh,28px);font-size:16px;color:var(--soft)}.ctc b{font-weight:500;color:var(--ink)}
+
+.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,26px);margin-top:clamp(14px,2.6vh,26px)}.c1{padding:clamp(13px,2.3vh,22px) 24px;display:flex;flex-direction:column}.c1 h3{font-size:clamp(18px,2.6vh,23px)}.c1 .ex{color:var(--mute);font-size:clamp(13.5px,1.8vh,15.5px);line-height:1.45;margin-top:6px}
+.big{display:flex;align-items:baseline;gap:12px;margin:auto 0 clamp(7px,1.3vh,12px);padding-top:clamp(6px,1.2vh,12px)}.big b{font-weight:400;font-size:clamp(38px,6.4vh,58px);line-height:1;color:var(--bad2);letter-spacing:-.04em}.big span{font-size:clamp(15px,2vh,18px)}
+.sgs{display:grid;gap:7px}.sg{display:grid;grid-template-columns:15.5em minmax(0,1fr) 24px;gap:12px;align-items:center;font-size:14px;color:var(--soft)}.sg>i{height:9px;border-radius:5px;background:rgba(255,255,255,.05);overflow:hidden}.sg u{display:block;height:100%;border-radius:5px}.sg b{font-weight:500;text-align:right;color:var(--ink)}
+.jn{display:flex;align-items:center;gap:16px;margin:clamp(9px,1.7vh,17px) 0;color:var(--mute);font-size:15px}.jn::before,.jn::after{content:"";flex:1;height:1px;background:var(--line2)}
+.pr{padding:clamp(12px,2.1vh,20px) 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;background:rgba(139,107,247,.14);border-color:rgba(139,107,247,.5)}.f7{display:flex;align-items:center;gap:14px}.f7 b{font-weight:400;font-size:clamp(38px,6.4vh,58px);line-height:1;color:var(--p2)}.f7 span{max-width:9.5em;font-size:16px;line-height:1.3}.pr ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.pr li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;font-size:clamp(14.5px,2vh,16.5px);line-height:1.35}.pr li i{width:26px;height:26px;border-radius:50%;background:var(--p);display:grid;place-items:center;font:500 13px "DM Mono",monospace;font-style:normal;color:#fff}
+@media (max-width:900px){.ck,.pr,.pr ol{grid-template-columns:minmax(0,1fr)}.pr{gap:18px}.sg{grid-template-columns:minmax(0,1fr) 24px}.sg>i{grid-row:2;grid-column:1/-1}.jn::before,.jn::after{display:none}}
+.shot{border:1px solid var(--line);background:var(--s1,#111017);border-radius:20px;padding:clamp(12px,2vh,20px) 18px}.shot .fr{max-width:min(100%,37vh);margin:0 auto}
+.q3{--ph:clamp(400px,58vh,600px);display:grid;grid-template-columns:calc(var(--ph)*.745) calc(var(--ph)*.745) minmax(0,1fr);gap:clamp(20px,2.6vw,40px);margin-top:clamp(16px,3vh,30px);align-items:start}.q3>div{max-width:none}.q3 .fr{width:100%;height:var(--ph);max-width:none}.q3 .in,.q3 .pf{height:100%}.q3 .in img{width:100%;height:100%;object-fit:cover}.q3 .pf{display:flex;flex-direction:column;justify-content:space-between}.q3 .pf>img{flex:1 1 0;min-height:0;width:100%;object-fit:contain;height:auto!important}.q3 .qn{margin-top:0}.q3>div:last-child{padding-top:26px}
+.qn{list-style:none;display:grid;gap:clamp(12px,2.2vh,22px);margin:22px 0 clamp(14px,2.6vh,26px)}.qn li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}.qn i{width:28px;height:28px;border-radius:50%;background:var(--p);display:grid;place-items:center;font:500 14px "DM Mono",monospace;color:#fff}.qn h4{font-size:clamp(17px,2.5vh,21px)}.qn p{color:var(--soft);font-size:clamp(14px,1.95vh,16.5px);line-height:1.45;margin-top:4px}
+.q3 .tb{border:1px solid rgba(95,211,155,.35);background:rgba(95,211,155,.08);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.45}.q3 .tb i{display:block;font:12px "DM Mono",monospace;color:var(--ok);margin-bottom:3px}.q3 .prop{margin-top:10px;border:1px solid rgba(243,197,90,.35);background:rgba(243,197,90,.08);color:var(--gold);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.45}
+.j3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;gap:0 clamp(16px,1.8vw,26px);margin-top:clamp(18px,3.4vh,34px)}
+.jc{display:grid;grid-row:span 3;grid-template-rows:subgrid;overflow:hidden;padding:0}.jt{padding:clamp(12px,2.2vh,20px) 22px}.jt h3{font-size:clamp(20px,2.9vh,25px)}.jt p{color:var(--mute);font-size:15px;margin-top:3px}
+.jb{padding:clamp(11px,2vh,18px) 22px;border-top:1px solid var(--line);display:flex;flex-direction:column}.jb.nw{background:rgba(139,107,247,.12)}.jb ol{list-style:none;display:grid;gap:clamp(6px,1.2vh,11px);margin:2px 0 clamp(10px,1.8vh,16px)}.jb li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:11px;font-size:clamp(15px,2vh,17px);line-height:1.4}.jb li i{width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font:12px "DM Mono",monospace;font-style:normal;color:var(--mute)}.jb.nw li i{background:var(--p);border-color:var(--p);color:#fff}
+.jr{margin-top:auto;font-size:clamp(14px,1.9vh,15.5px);line-height:1.4;color:var(--bad2);border-top:1px dashed var(--line2);padding-top:clamp(7px,1.2vh,11px)}.jb.nw .jr{color:var(--ok)}
+.ptb{margin-top:clamp(16px,3vh,30px);padding:6px 22px}.ptb .r{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.7fr) 96px;gap:20px;align-items:center;border-top:1px solid var(--line);padding:clamp(8px,1.6vh,15px) 0;font-size:clamp(14.5px,2vh,17px);line-height:1.35}.ptb .r.h{border:0;font:12px "DM Mono",monospace;color:var(--mute);padding:8px 0 6px}.ptb .r>i{font:13px "DM Mono",monospace;color:var(--p2);font-style:normal}.ptb b{font-weight:500}.ptb .td{color:var(--mute)}
+.ptb em,.kx em{font-style:normal;font-size:13.5px;border-radius:999px;padding:4px 11px;white-space:nowrap;display:inline-block}em.t{background:var(--p);color:#fff}em.f{border:1px solid var(--line2);color:var(--soft)}
+.kx{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:clamp(12px,2.2vh,22px)}.kx p{display:flex;gap:12px;align-items:flex-start;color:var(--soft);font-size:15px;line-height:1.45}
+@media (max-width:900px){.q3,.j3,.kx{grid-template-columns:minmax(0,1fr)}.q3{--ph:430px}.q3 .fr{width:min(100%,320px)}.j3{grid-template-rows:none;gap:16px}.jc{grid-row:auto;grid-template-rows:none}.ptb .r.h{display:none}.ptb .r{grid-template-columns:24px minmax(0,1fr);gap:4px 8px;padding:13px 0}.ptb .r>*:not(i){grid-column:2}.ptb .r>i{grid-row:1}.ptb em{margin-top:5px}}
+.nx2{align-items:stretch}.nstp{list-style:none;padding:6px 26px;display:grid}.nstp li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:18px;align-items:center;padding:clamp(13px,2.4vh,22px) 0;border-top:1px solid var(--line)}.nstp li:first-child{border:0}.nstp i{width:38px;height:38px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font:500 16px "DM Mono",monospace}.nstp h4{font-size:clamp(18px,2.6vh,22px)}.nstp p{color:var(--mute);font-size:clamp(14px,1.95vh,16.5px);line-height:1.4;margin-top:3px}
+.nx2 .dt{display:flex;flex-direction:column}.nx2 .dt .dl{flex:1;align-content:space-between;margin-top:0}.nx2 .dt .dl li{font-size:clamp(14.5px,2vh,16.5px)}
+.phases.five,.nar.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sel{margin-top:clamp(16px,3vh,30px)}.sel p{color:var(--mute);font-size:15px;margin-bottom:10px}.sel div{display:flex;flex-wrap:wrap;gap:9px}.sel span{display:flex;align-items:center;gap:9px;border:1px solid rgba(139,107,247,.5);background:rgba(139,107,247,.12);border-radius:999px;padding:6px 15px 6px 7px;font-size:clamp(13.5px,1.85vh,15.5px)}.sel i{width:22px;height:22px;border-radius:50%;background:var(--p);display:grid;place-items:center;font:500 12px "DM Mono",monospace;font-style:normal}.sel .mo{border-style:dashed;border-color:var(--line2);background:none;color:var(--mute);padding-left:15px}
+.pq3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;gap:0 clamp(16px,1.8vw,26px);margin-top:clamp(16px,3vh,30px)}.pq{display:grid;grid-row:span 3;grid-template-rows:subgrid;padding:clamp(14px,2.5vh,24px) 24px}.pqh i{font:13px "DM Mono",monospace;font-style:normal;color:var(--p2)}.pqh h3{font-size:clamp(20px,2.9vh,25px);margin:4px 0 6px}.pqh p{color:var(--mute);font-size:clamp(14px,1.9vh,16px);line-height:1.45}
+.pqw{margin:clamp(10px,1.9vh,18px) 0 clamp(4px,.9vh,10px);background:rgba(139,107,247,.12);border-radius:12px;padding:clamp(9px,1.5vh,14px) 15px;font-size:clamp(14.5px,1.95vh,16.5px);line-height:1.4}.pqw span{display:block;font:12px "DM Mono",monospace;color:var(--p2);margin-bottom:4px}
+.pq ul{list-style:none;display:grid;grid-auto-rows:1fr}.pq li{border-top:1px solid var(--line);padding:clamp(7px,1.25vh,12px) 0;display:flex;flex-direction:column;justify-content:center;gap:4px}.pq li:first-child{border:0}.pq li b{font-weight:500;font-size:clamp(14.5px,2vh,16.5px);line-height:1.3}
+@media (max-width:900px){.pq3{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:16px}.pq{grid-row:auto;grid-template-rows:none}.phases.five{display:none}.nar.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sq40{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.sq40 i{aspect-ratio:1;border-radius:4px}.sqk{list-style:none;margin-top:14px;display:grid;gap:7px}.sqk li{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--soft)}.sqk i{width:10px;height:10px;border-radius:3px}.sqk b{margin-left:auto;font-weight:500;color:var(--ink)}
+@media (max-width:900px){.sq40{grid-template-columns:repeat(10,minmax(0,1fr))}}
+button:focus-visible,a:focus-visible,.vsec:focus-visible{outline:2px solid var(--p2);outline-offset:3px}
+@media (min-width:901px) and (max-height:800px){#sp .lede{margin-top:4px;font-size:15px}#sp .pq{padding:10px 20px}#sp .pq3{margin-top:12px}#sp .pq li{padding:5px 0;gap:2px}#sp .pqw{margin:8px 0 3px;padding:8px 13px}#s4w .phases{margin-top:16px}#s4w .sel{margin-top:14px}.cap p{display:none}.pf{gap:6px;padding:10px}.fd span{height:25px;padding:4px 10px}.rp{padding:12px 18px}.nt{margin-top:10px;gap:5px 16px}.nt li{font-size:12.5px;line-height:1.3}.need2{margin-top:7px;font-size:12px}.pf h5{font-size:15px}.rg .cta{padding:7px;font-size:13px}.rg .now .in{max-height:165px}.fl{gap:3px}.fl li{padding:3px 12px}.pl{padding:12px 20px}.plan{margin-top:14px}.hero-note{margin-top:8px;padding:7px 12px}.ab{padding:10px 14px}.two2{margin-top:10px}.rp .hd{margin-bottom:6px}.mx .r{padding:3px 0}.lane{padding:10px 20px}}
+@media (max-width:900px){.two2,.nx2,.lane{grid-template-columns:minmax(0,1fr)}.lane>div:first-child{grid-row:auto}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}.clock span{margin-left:0}
+.mx .r.h{display:none}.mx .r{grid-template-columns:22px minmax(0,1fr);gap:5px 8px;padding:11px 0}.mx .r .st{grid-column:2}.mx .st::after{content:attr(data-m);margin-left:auto;font:11.5px "DM Mono",monospace;color:var(--mute)}
+.ct .r{grid-template-columns:minmax(0,1fr);gap:4px}.ct .r.h{display:none}.cg{grid-template-columns:minmax(0,1fr) 96px;gap:14px}}
+@media (max-width:560px){.shots,.nx2 .gs{grid-template-columns:minmax(0,1fr)}.shot .fr{max-width:290px}.rp{padding:16px 14px}.rg{gap:16px;grid-template-columns:minmax(0,1fr)}.rg .now{order:0}.pf{padding:10px}.vdots span:last-child{display:none}}
+@media print{html{scroll-snap-type:none}.rv{opacity:1!important;transform:none!important}.rail,.sbar{display:none}.screen{break-after:page}}
+</style></head><body>
+<nav><div class="wrap"><a class="mark" href="#s1"><img src="img/troopod.png" alt="Troopod"><i class="sep"></i>Troo<span>CRO</span>&nbsp;<span class="mute" style="font-weight:400">x Paytm for Business</span></a><span class="count" id="count">01 / 12</span></div></nav><div class="sbar" id="sbar"></div><div class="rail" id="rail"></div>
+<section class="screen" id="s1" data-t="Cover"><div class="glow"></div><div class="wrap"><p class="tag rv">CRO walkthrough · December 2026</p><h1 class="word rv" style="--d:1">Troopod<span class="x">x</span>Paytm</h1>
+<div class="hero"><p class="lead rv" style="--d:2">Paytm for Business publishes much of what a merchant needs to know, but not at the point where the merchant decides to register.</p>
+<div class="clock rv" style="--d:3"><div class="row"><b class="to">1</b><i>of</i><b class="bm">35</b></div><span>answers that merchants need before registering are given in full on the public pages we checked</span></div></div>
+<div class="glance"><div class="card gl rv" style="--d:4"><p>Focus journey</p><b>Homepage to the first registration screen</b></div><div class="card gl rv" style="--d:5"><p>Who we assessed it for</p><b>Shop owner, online business, business with several outlets</b></div><div class="card gl rv" style="--d:6"><p>What we found</p><b>7 priority findings, each with evidence from the live pages</b></div><div class="card gl hi rv" style="--d:7"><p>What we propose</p><b>A redesigned shop owner page and card machine page</b></div></div></div></section>
+<section class="screen" id="s2" data-t="How TrooCRO works"><div class="wrap"><p class="tag rv">How our CRO agent works</p><h2 class="rv" style="--d:1">TrooCRO checks every page <span class="pp">against 1,000+ signals</span></h2><p class="lede rv" style="--d:2">Signals derived from experiments across 100+ brands. For Paytm, we used the ones that apply to a merchant deciding to register.</p><div class="pipe">
+<div class="node rv" style="--d:2"><span class="n">01</span><h3>Reads the page</h3><p class="d">On a phone and a desktop, like a merchant</p><div class="v"><div class="phone"><i></i><i></i><i></i><i></i><em></em><span class="scan"></span></div></div></div>
+<div class="node rv" style="--d:3"><span class="n">02</span><h3>Checks <b>signals</b></h3><p class="d">Pass or fail, with proof</p><div class="v"><div class="tick"><ul><li><span>Paths by type of business</span><b class="f">Fail</b></li><li><span>Helpline easy to find</span><b class="p">Pass</b></li><li><span>Visible field labels</span><b class="f">Fail</b></li><li><span>Few required fields</span><b class="p">Pass</b></li><li><span>Objections answered</span><b class="f">Fail</b></li><li><span>Support reply time stated</span><b class="f">Fail</b></li><li><span>Sign in link where expected</span><b class="p">Pass</b></li><li><span>Autofill on the form</span><b class="f">Fail</b></li><li><span>Paths by type of business</span><b class="f">Fail</b></li><li><span>Helpline easy to find</span><b class="p">Pass</b></li><li><span>Visible field labels</span><b class="f">Fail</b></li><li><span>Few required fields</span><b class="p">Pass</b></li><li><span>Objections answered</span><b class="f">Fail</b></li><li><span>Support reply time stated</span><b class="f">Fail</b></li><li><span>Sign in link where expected</span><b class="p">Pass</b></li><li><span>Autofill on the form</span><b class="f">Fail</b></li></ul></div></div></div>
+<div class="node rv" style="--d:4"><span class="n">03</span><h3>Merchant doubts</h3><p class="d">The question each gap leaves</p><div class="v"><div class="qs"><span>Which one is for my shop?</span><span>What is the monthly rental?</span><span>Can I start without GST?</span><span>What will the app ask me?</span><span>Who can I speak to?</span></div></div></div>
+<div class="node rv" style="--d:5"><span class="n">04</span><h3>Scores the pages</h3><p class="d">40 signals on Paytm’s merchant pages</p><div class="v"><div class="sq40"><i style="background:#F07F6E;--k:0"></i><i style="background:#F07F6E;--k:1"></i><i style="background:#F07F6E;--k:2"></i><i style="background:#F07F6E;--k:3"></i><i style="background:#F07F6E;--k:4"></i><i style="background:#F07F6E;--k:5"></i><i style="background:#F07F6E;--k:6"></i><i style="background:#F07F6E;--k:7"></i><i style="background:#F07F6E;--k:8"></i><i style="background:#F07F6E;--k:9"></i><i style="background:#F07F6E;--k:10"></i><i style="background:#F07F6E;--k:11"></i><i style="background:#F07F6E;--k:12"></i><i style="background:#F07F6E;--k:13"></i><i style="background:#F07F6E;--k:14"></i><i style="background:#F07F6E;--k:15"></i><i style="background:#F07F6E;--k:16"></i><i style="background:#F07F6E;--k:17"></i><i style="background:#F07F6E;--k:18"></i><i style="background:#F07F6E;--k:19"></i><i style="background:#5FD39B;--k:20"></i><i style="background:#5FD39B;--k:21"></i><i style="background:#5FD39B;--k:22"></i><i style="background:#5FD39B;--k:23"></i><i style="background:#5FD39B;--k:24"></i><i style="background:#5FD39B;--k:25"></i><i style="background:#5FD39B;--k:26"></i><i style="background:#5FD39B;--k:27"></i><i style="background:#5FD39B;--k:28"></i><i style="background:#5FD39B;--k:29"></i><i style="background:#5FD39B;--k:30"></i><i style="background:#5FD39B;--k:31"></i><i style="background:#4A475A;--k:32"></i><i style="background:#4A475A;--k:33"></i><i style="background:#4A475A;--k:34"></i><i style="background:#4A475A;--k:35"></i><i style="background:#4A475A;--k:36"></i><i style="background:#4A475A;--k:37"></i><i style="background:#4A475A;--k:38"></i><i style="background:#4A475A;--k:39"></i></div><ul class="sqk"><li><i style="background:#F07F6E"></i>Flagged<b>20</b></li><li><i style="background:#5FD39B"></i>Passed<b>12</b></li><li><i style="background:#4A475A"></i>Not scored<b>8</b></li></ul></div></div>
+<div class="node out rv" style="--d:6"><span class="n">05</span><h3>Ranked fixes</h3><p class="d">Tied to a merchant’s question</p><div class="v"><ul class="fx"><li><b>1</b>Product choice first</li><li><b>1</b>Cost on each device</li><li><b>1</b>Steps before the app</li><li><b>1</b>Quote request</li><li><b class="p1">2</b>Visible helpline</li></ul></div></div></div><div class="strip rv" style="--d:7"><span>+ your analytics, once shared</span><i class="dash"></i><span class="pp">Our team ranks by merchants affected</span><i class="dash"></i><span><svg class="loop" viewBox="0 0 24 24" fill="none" stroke="#5FD39B" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>Every test result goes back into the agent</span></div></div></section>
+<section class="screen" id="s3" data-t="Recent results"><div class="wrap"><p class="tag rv">Recent results</p><h2 class="rv" style="--d:1">What our last two CRO projects delivered</h2><div class="cases">
+    <div class="case rv" style="--d:2">
+      <div class="ch2"><img class="lg" src="img/mia.png" alt="Mia by Tanishq"><div><b>Mia by Tanishq</b><small>Fine jewellery, Tata group</small></div><span class="mth">A/B test</span></div>
+      <p class="scope">Product page redesign</p>
+      <div class="hs"><b>+46.8%</b><span>conversion rate</span></div>
+      <div class="ss"><div><b>+36.09%</b><span>revenue per visit</span></div><div><b>+24.75%</b><span>add-to-bag rate</span></div></div>
+      <p class="cf">Sep to Oct 2026 · Live for all shoppers since 20 Oct 2026</p>
+    </div>
+    <div class="case rv" style="--d:3">
+      <div class="ch2"><div class="frw"><img src="img/fableroom.svg" alt="Fableroom"><small>Premium furniture, UK</small></div><span class="mth">4 weeks after launch</span></div>
+      <p class="scope">Storage product page redesign</p>
+      <div class="hs"><b>+36.7%</b><span>add-to-cart rate</span></div>
+      <div class="ss"><div><b>+27.6%</b><span>conversion rate</span></div><div><b>+7.1%</b><span>revenue per session</span></div></div>
+      <p class="cf">Oct to Nov 2026 · Live on storage pages since 5 Oct 2026</p>
+    </div>
+  </div></div></section>
+<section class="screen" id="s4w" data-t="Our CRO cycle for Paytm"><div class="wrap"><p class="tag rv">Our CRO cycle for Paytm</p><h2 class="rv" style="--d:1">How we ran our CRO cycle <span class="pp">for Paytm for Business</span></h2><div class="phases five rv" style="--d:2"><span style="grid-column:span 2">1 · Walk the live pages</span><span style="grid-column:span 2">2 · Agent audit</span><span>3 · Plan</span></div><div class="nar five"><div class="ns data rv" style="--d:2"><div class="lv"><b>6</b><span>sets of public pages opened, on phone and desktop</span></div><div class="bar" style="--h:clamp(160px,28vh,265px);--k:0"></div></div><div class="ns data rv" style="--d:3"><div class="lv"><b>3</b><span>merchant journeys walked, up to the first registration screen</span></div><div class="bar" style="--h:clamp(128px,22.5vh,214px);--k:1"></div></div><div class="ns  rv" style="--d:4"><div class="lv"><b>40</b><span>signals checked on those pages</span></div><div class="bar" style="--h:clamp(97px,17vh,162px);--k:2"></div></div><div class="ns  rv" style="--d:5"><div class="lv"><b>20</b><span>flagged as failing, with proof from the pages</span></div><div class="bar" style="--h:clamp(66px,11.5vh,110px);--k:3"></div></div><div class="ns end rv" style="--d:6"><div class="lv"><b>Top 7</b><span>changes selected to start with, from a longer list</span></div><div class="bar" style="--h:clamp(36px,6vh,58px);--k:4"></div></div></div><div class="sel rv" style="--d:8"><p>The 7 changes we selected first</p><div><span><i>1</i>Product choice on the first screen</span><span><i>2</i>Full cost on every device</span><span><i>3</i>Document list before sign-up</span><span><i>4</i>Next steps before the app download</span><span><i>5</i>Approval time stated</span><span><i>6</i>Helpline beside sign-up</span><span><i>7</i>Quote request for several outlets</span><span class="mo">+ many more on the full list</span></div></div><p class="src rv" style="--d:9">Public pages, 22 December 2026. No Paytm data was used. Phone checks used emulation, and steps after the verification code were not observed.</p></div></section>
+<section class="screen" id="s4" data-t="What we checked"><div class="wrap"><p class="tag rv">What we checked</p><h2 class="rv" style="--d:1">Two separate checks, <span class="pp">one set of findings</span></h2><div class="ck">
+<div class="card c1 rv" style="--d:2"><p class="lbl">Check 1 · Merchant questions</p><h3>Do the pages answer what a merchant asks?</h3><p class="ex">12 questions, each checked for 3 types of merchant. That makes 36 answers, and 1 does not apply, which leaves 35.</p><div class="big"><b>1</b><span>of 35 is answered in full</span></div><div class="sbar2"><i style="--w:2.9%;background:#5FD39B"></i><i style="--w:57.1%;background:#F3C55A"></i><i style="--w:2.9%;background:#6FC3F0"></i><i style="--w:8.6%;background:#B9A8FF"></i><i style="--w:17.1%;background:#F07F6E"></i><i style="--w:11.4%;background:#4A475A"></i></div><div class="leg"><span><i style="background:#5FD39B"></i>Answered <b>1</b></span><span><i style="background:#F3C55A"></i>Partly answered <b>20</b></span><span><i style="background:#6FC3F0"></i>Answered on another page <b>1</b></span><span><i style="background:#B9A8FF"></i>Unclear <b>3</b></span><span><i style="background:#F07F6E"></i>Not answered <b>6</b></span><span><i style="background:#4A475A"></i>Behind sign-in <b>4</b></span></div></div>
+<div class="card c1 rv" style="--d:3"><p class="lbl">Check 2 · Page signals</p><h3>Are the pages built to help a merchant register?</h3><p class="ex">40 of TrooCRO’s signals apply to these pages, such as visible field labels and a stated reply time.</p><div class="big"><b>20</b><span>of 40 are flagged as failing</span></div><div class="sbar2"><i style="--w:50.0%;background:#F07F6E"></i><i style="--w:30.0%;background:#5FD39B"></i><i style="--w:10.0%;background:#4A475A"></i><i style="--w:10.0%;background:#7D7894"></i></div><div class="leg"><span><i style="background:#F07F6E"></i>Flagged as failing <b>20</b></span><span><i style="background:#5FD39B"></i>Passed <b>12</b></span><span><i style="background:#4A475A"></i>Could not be judged from outside <b>4</b></span><span><i style="background:#7D7894"></i>Not applicable <b>4</b></span></div></div></div>
+<div class="jn rv" style="--d:4"><span>Both checks, together with the journeys we walked, lead to</span></div>
+<div class="card pr rv" style="--d:5"><div class="f7"><b>7</b><span>priority findings. These 3 come first</span></div><ol><li><i>1</i><span>Help each merchant choose the right product</span></li><li><i>2</i><span>Show cost, documents and next steps before the app download</span></li><li><i>3</i><span>Give larger merchants a way to ask for a quote</span></li></ol></div>
+<p class="src rv" style="--d:6">6 sets of public pages, on phone and desktop, 22 December 2026. No Paytm data was used. Phone checks used emulation.</p></div></section>
+<section class="screen" id="sp" data-t="Merchant personas"><div class="wrap"><p class="tag rv">Merchant personas</p><h2 class="rv" style="--d:1">Three kinds of merchant, <span class="pp">and the questions left unanswered</span></h2><p class="lede rv" style="--d:2"><b style="color:var(--bad2);font-weight:500">9 of these 12 questions</b> are not answered on the public pages.</p><div class="pq3"><div class="card pq rv" style="--d:2"><div class="pqh"><i>01</i><h3>Shop owner</h3><p>Runs a kirana or another small shop. Wants customers to pay by QR, and does most things on a phone.</p></div><p class="pqw"><span>Biggest worry</span>Paying every month for a device, or being turned away without GST.</p><ul><li><b>“What is the monthly rental for a Soundbox?”</b><span class="st n">Not answered</span></li><li><b>“Why do you need my details, and is it safe?”</b><span class="st n">Not answered</span></li><li><b>“What if my KYC is rejected?”</b><span class="st x">Not shown before sign-in</span></li><li><b>“Can I start without GST?”</b><span class="st u">Unclear</span></li></ul></div><div class="card pq rv" style="--d:3"><div class="pqh"><i>02</i><h3>Online business</h3><p>Sells through a website or app and needs a payment gateway. Compares providers before signing up.</p></div><p class="pqw"><span>Biggest worry</span>Orders are coming in, but approval takes too long.</p><ul><li><b>“How many days will approval take?”</b><span class="st n">Not answered</span></li><li><b>“Why do you need my details, and is it safe?”</b><span class="st n">Not answered</span></li><li><b>“How do I take my first payment?”</b><span class="st n">Not answered</span></li><li><b>“What if my KYC is rejected?”</b><span class="st x">Not shown before sign-in</span></li></ul></div><div class="card pq rv" style="--d:4"><div class="pqh"><i>03</i><h3>Business with several outlets</h3><p>Runs more than one store and needs card machines at each. Wants to agree terms before starting.</p></div><p class="pqw"><span>Biggest worry</span>Choosing a provider without speaking to anyone.</p><ul><li><b>“What will card machines cost for my outlets?”</b><span class="st n">Not answered</span></li><li><b>“How soon can I accept payments?”</b><span class="st n">Not answered</span></li><li><b>“Do I need the app or a new account?”</b><span class="st n">Not answered</span></li><li><b>“How do I take my first payment?”</b><span class="st n">Not answered</span></li></ul></div></div><p class="src rv" style="--d:6">Personas are based on the three merchant types in our review, not on interviews.</p></div></section>
+<section class="screen" id="s6" data-t="What we found"><div class="wrap"><p class="tag rv">Checked at phone size</p><h2 class="rv" style="--d:1">What we found on the live pages</h2><div class="shots"><div class="shot rv" style="--d:2"><figure><div class="fr"><div class="in"><img src="img/now-signup.jpg" alt="Paytm sign-up box with two choices"><span class="pin" style="left:4%;right:18%;top:47.5%;height:18.5%"></span></div></div><figcaption class="cap"><b><i>1</i>No choice for a shop</b><q>Which one do I pick for a QR or Soundbox?</q><p>Sign up offers a website or app, or the Payment Gateway.</p></figcaption></figure></div><div class="shot rv" style="--d:3"><figure><div class="fr"><div class="in"><img src="img/now-soundbox.jpg" alt="Soundbox card with an Order Now button and no price"><span class="pin" style="left:11%;right:48%;top:33.5%;height:10%"></span></div></div><figcaption class="cap"><b><i>2</i>No device price</b><q>What will this cost me each month?</q><p>The page title promises price and charges. The page gives no rupee price, rental or deposit.</p></figcaption></figure></div><div class="shot rv" style="--d:4"><figure><div class="fr"><div class="in"><img src="img/now-app.jpg" alt="App download page with two store buttons"><span class="pin" style="left:18%;right:18%;top:36%;height:55%"></span></div></div><figcaption class="cap"><b><i>3</i>Nothing before the download</b><q>What will the app ask me for?</q><p>No steps, documents or time on the page.</p></figcaption></figure></div><div class="shot rv" style="--d:5"><figure><div class="fr"><div class="in"><img src="img/now-pos.jpg" alt="Card machine with a Get Started button"><span class="pin" style="left:5%;right:5%;top:86.5%;height:11%"></span></div></div><figcaption class="cap"><b><i>4</i>No way to ask for a quote</b><q>I run several outlets. Who do I speak to?</q><p>Get Started leads to the app download page.</p></figcaption></figure></div></div></div></section>
+<section class="screen" id="s7" data-t="Other providers"><div class="wrap"><p class="tag rv">The same questions, other providers</p><h2 class="rv" style="--d:1">Where other providers <span class="pp">answer sooner</span></h2><div class="card ct rv" style="--d:2"><div class="r h"><span>Merchant’s question</span><span>Paytm today</span><span>Other providers</span></div><div class="r rv" style="--d:2"><b>Which product do I need?</b><span class="now ">No in-store choice in the Sign up box</span><span class="ot"><em>PhonePe</em> asks website, app or social media, or in store, on its first registration screen</span></div><div class="r rv" style="--d:3"><b>What will the device cost?</b><span class="now ">No price, rental or deposit shown</span><span class="ot"><em>Pine Labs</em> shows “starting at” monthly figures, from ₹75. PhonePe and BharatPe give no figure</span></div><div class="r rv" style="--d:4"><b>Which documents do I need?</b><span class="now k">A list by business type, on a page the journeys do not link to</span><span class="ot"><em>Razorpay</em> lists them on help pages. No list was shown for PhonePe or BharatPe, so Paytm’s list is a strength to use</span></div><div class="r rv" style="--d:5"><b>How soon can I start?</b><span class="now ">“Instant Activation”, with no time in hours or days</span><span class="ot"><em>Cashfree</em> states 24 to 48 hours, after a background check</span></div><div class="r rv" style="--d:6"><b>Who will call me back?</b><span class="now ">No quote or call request on the card machine page</span><span class="ot"><em>Pine Labs</em> has an enquiry form with number of machines. <em>PhonePe</em> offers “Get a call back”</span></div></div><p class="src rv" style="--d:9">Public pages and first registration screens of PhonePe, BharatPe, Razorpay, Cashfree and Pine Labs, 22 December 2026. “Not shown” refers only to the pages we checked.</p></div></section>
+<section class="screen" id="s8" data-t="Redesign: shop owner"><div class="wrap"><div class="vhd"><div><p class="tag rv">Redesign 1: the shop owner’s page · Illustrative concept</p><h2 class="rv" style="--d:1">6 changes, <span class="pp">each answering a merchant’s question</span></h2></div></div><div class="vx"><div class="vph rv" style="--d:3"><div class="vscreen"><div class="hx"><b>Paytm for Business</b></div><div class="vscr" id="vscr"><section class="vsec" data-i="0" tabindex="0"><div class="vin"><h5>How do you want to accept payments?</h5><div class="opts"><div class="op on"><img src="img/qr.jpg" alt=""><span>In my shop<small>QR code, Soundbox, card machine</small></span></div><div class="op"><span class="gl2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#002970" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></span><span>On my website or app<small>Payment Gateway, payment links</small></span></div><div class="op"><img src="img/pos.jpg" alt=""><span>At several outlets<small>Card machines, with a quote</small></span></div></div></div><button class="vpin" data-i="0" aria-label="Change 1" tabindex="-1">1</button></section><section class="vsec" data-i="1" tabindex="0"><div class="vin"><h5>What a Soundbox costs</h5><img src="img/soundbox.jpg" alt="Paytm Soundbox" style="display:block;height:120px;margin:0 auto"><div class="kv"><div>Device price<i>figure from Paytm</i></div><div>Monthly rental<i>figure from Paytm</i></div><div>Deposit<i>figure from Paytm</i></div><div>What &#8220;Zero*% Fee&#8221; covers<i>terms from Paytm</i></div></div></div><button class="vpin" data-i="1" aria-label="Change 2" tabindex="-1">2</button></section><section class="vsec" data-i="2" tabindex="0"><div class="vin"><h5>What you need</h5><div class="li"><span>&#10003;</span><span>PAN</span></div><div class="li"><span>&#10003;</span><span>Bank account proof</span></div><div class="li"><span>&#10003;</span><span>Business and signatory documents</span></div><div class="li"><span>&#10003;</span><span>GST certificate, <b>or a declaration if you are not enrolled for GST</b></span></div><div class="sm">See the list for your type of business</div></div><button class="vpin" data-i="2" aria-label="Change 3" tabindex="-1">3</button></section><section class="vsec" data-i="3" tabindex="0"><div class="vin"><h5>What happens next</h5><div class="li"><span>1</span><span>Sign up in the app</span></div><div class="li"><span>2</span><span>Complete your onboarding</span></div><div class="li"><span>3</span><span>Get your QR code</span></div><div class="li"><span>4</span><span>Download it, or order a QR sticker</span></div><div class="li"><span>5</span><span>Activate the sticker and accept payments</span></div></div><button class="vpin" data-i="3" aria-label="Change 4" tabindex="-1">4</button></section><section class="vsec" data-i="4" tabindex="0"><div class="vin"><h5>How long it takes</h5><div class="tl"><div>Create account<i>time from Paytm</i></div><div>Verification<i>time from Paytm</i></div><div>First payment<i>time from Paytm</i></div></div></div><button class="vpin" data-i="4" aria-label="Change 5" tabindex="-1">5</button></section><section class="vsec" data-i="5" tabindex="0"><div class="vin"><h5>Need help?</h5><div class="li"><span>&#9742;</span><span>Call the helpline: <b>0120-4440440</b></span></div><div class="sm">Helpline hours: from Paytm</div><a class="cta">Start in the app</a></div><button class="vpin" data-i="5" aria-label="Change 6" tabindex="-1">6</button></section></div></div></div><div class="vside rv" style="--d:4"><div class="vdots" id="vdots"></div><div class="card vcard" id="vcard"></div><div class="vnav"><button id="vpv">&#8592; Previous</button><button class="nx" id="vnx">Next change &#8594;</button></div></div></div></div></section>
+<section class="screen" id="s9" data-t="Redesign: quote request"><div class="wrap"><p class="tag rv">Redesign 2: the card machine page · Illustrative concept</p><h2 class="rv" style="--d:1">A direct way to ask for a quote, <span class="pp">for several outlets</span></h2><div class="q3"><div class="rv" style="--d:2"><p class="lbl">Today</p><div class="fr"><div class="in"><img src="img/now-pos.jpg" alt="Card machine card on the Paytm page today"><span class="pin" style="left:5%;right:5%;top:86.5%;height:11%"></span></div></div></div><div class="rv" style="--d:3"><p class="lbl g">Proposed</p><div class="fr"><div class="pf"><h5>Card machines for several outlets</h5><img src="img/pos.jpg" alt="Paytm card machines" style="display:block;height:clamp(70px,12vh,120px);margin:0 auto"><div class="bx"><u>1</u><div class="fd"><label>Number of outlets</label><span>Select</span></div><div class="fd"><label>Usual monthly card sales</label><span>Select a range</span></div></div><div class="bx"><u>2</u><div class="fd"><label>Preferred time for a call</label><span>Select</span></div><span class="cta">Request a call</span></div><div class="bx"><u>3</u><div class="sm">Prefer to talk now? Call the helpline: <b style="color:#101010;white-space:nowrap">0120-4440440</b></div></div></div></div></div><div class="rv" style="--d:4"><ol class="qn"><li><i>1</i><div><h4>Asks only what a quote needs</h4><p>Number of outlets and usual card sales, so Paytm can call with a relevant offer.</p></div></li><li><i>2</i><div><h4>Ends with a call</h4><p>Today, Get Started leads to the app download page, even for a business with several outlets.</p></div></li><li><i>3</i><div><h4>Offers the helpline</h4><p>The number is already published on the contact page. Here it sits beside the request.</p></div></li></ol><p class="tb"><i>Other providers</i>Pine Labs has an enquiry form that asks for the number of machines. PhonePe offers “Get a call back”.</p><p class="prop">Needed from Paytm: call-back time, sales ranges and helpline hours.</p></div></div></div></section>
+<section class="screen" id="s10" data-t="Journeys"><div class="wrap"><p class="tag rv">Before and after</p><h2 class="rv" style="--d:1">What changes <span class="pp">for each type of merchant</span></h2><div class="j3"><div class="card jc rv" style="--d:2"><div class="jt"><h3>Shop owner</h3><p>Wants a QR code or Soundbox</p></div><div class="jb"><p class="lbl">Today</p><ol><li><i>1</i><span>Opens the homepage</span></li><li><i>2</i><span>Lands on the app download page</span></li><li><i>3</i><span>Goes to the app store</span></li></ol><p class="jr">Downloads the app without seeing the cost or the documents needed</p></div><div class="jb nw"><p class="lbl g">After our changes</p><ol><li><i>1</i><span>Opens the homepage and picks “In my shop”</span></li><li><i>2</i><span>Sees the cost, documents and steps</span></li><li><i>3</i><span>Goes to the app store</span></li></ol><p class="jr">Same number of taps, with the answers first</p></div></div><div class="card jc rv" style="--d:3"><div class="jt"><h3>Online business</h3><p>Wants the Payment Gateway</p></div><div class="jb"><p class="lbl">Today</p><ol><li><i>1</i><span>Opens the gateway page</span></li><li><i>2</i><span>Lands on a sign-in screen</span></li><li><i>3</i><span>Finds Create Account and opens the form</span></li></ol><p class="jr">A new merchant passes through a sign-in screen first</p></div><div class="jb nw"><p class="lbl g">After our changes</p><ol><li><i>1</i><span>Opens the gateway page</span></li><li><i>2</i><span>Opens the form directly</span></li></ol><p class="jr">One screen fewer</p></div></div><div class="card jc rv" style="--d:4"><div class="jt"><h3>Several outlets</h3><p>Wants card machines and a quote</p></div><div class="jb"><p class="lbl">Today</p><ol><li><i>1</i><span>Opens the card machine page</span></li><li><i>2</i><span>Lands on the app download page</span></li></ol><p class="jr">No way to ask for a quote</p></div><div class="jb nw"><p class="lbl g">After our changes</p><ol><li><i>1</i><span>Opens the card machine page</span></li><li><i>2</i><span>Fills a short quote request</span></li><li><i>3</i><span>Gets a call from Paytm</span></li></ol><p class="jr">Speaks to Paytm instead of downloading an app</p></div></div></div></div></section>
+<section class="screen" id="s12" data-t="Next steps"><div class="glow" style="left:10%;top:30%"></div><div class="wrap"><p class="tag rv">Next steps</p><h2 class="rv" style="--d:1">How we get started</h2><div class="nx2"><ol class="card nstp rv" style="--d:2"><li><i>1</i><div><h4>Choose the first journey</h4><p>Shop owner, online business or several outlets</p></div></li><li><i>2</i><div><h4>Share the registration data</h4><p>So the findings can be sized and ranked</p></div></li><li><i>3</i><div><h4>Confirm the facts and limits</h4><p>Prices, documents, times and KYC rules, with Paytm product and compliance</p></div></li><li><i>4</i><div><h4>Agree the scope and begin</h4><p>Design, build and test the first journey</p></div></li></ol>
+<div class="card dt rv" style="--d:4"><h3>Data that would help</h3><ul class="dl"><li>Visits by entry page and device</li><li>Taps on Become a Paytm Merchant, Sign up and Get Started</li><li>App installs that start and finish sign-up</li><li>Time from sign-up to approval, by product</li><li>Reasons KYC is rejected or paused</li><li>Helpline questions, by topic</li></ul></div></div>
+<div class="ctc rv" style="--d:6"><span><b>Jaanya</b>, Troopod</span><span>jaanya@troopod.io</span><span>+91 98104 83552</span></div></div></section>
+<script>
+{
+const S=[...document.querySelectorAll('.screen')];
+const rail=document.getElementById('rail'),count=document.getElementById('count'),sbar=document.getElementById('sbar');
+rail.innerHTML=S.map((s,i)=>`<a href="#${s.id}" aria-label="Slide ${i+1}: ${s.dataset.t}"></a>`).join('');
+const dots=[...rail.children];let cur=0;
+const pad=n=>String(n).padStart(2,'0');
+const setCur=i=>{cur=i;dots.forEach((d,j)=>d.classList.toggle('on',j===i));count.textContent=pad(i+1)+' / '+pad(S.length);sbar.style.width=(S.length>1?i/(S.length-1)*100:100)+'%'};
+const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting&&e.intersectionRatio>.45){e.target.classList.add('on');setCur(S.indexOf(e.target))}}},{threshold:[.45,.6]});
+S.forEach(s=>io.observe(s));
+const lazy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('on')},{threshold:.15});
+S.forEach(s=>lazy.observe(s));
+const go=i=>{i=Math.max(0,Math.min(S.length-1,i));S[i].scrollIntoView({behavior:'smooth',block:'start'})};
+addEventListener('keydown',e=>{
+ if(e.target.closest&&e.target.closest('button,.vsec')&&(e.key===' '||e.key==='Enter'))return;
+ if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(S.length-1)}});
+setCur(0);S[0].classList.add('on');
+}
+(()=>{const C=[{"f": "Homepage", "t": "Ask how the merchant accepts payments", "q": "Which Paytm product do I need, and where do I register?", "img": "now-home", "now": "The first screen has one button, Become a Paytm Merchant. The Sign up box offers only a website or app, or the Payment Gateway.", "ch": "One question with three choices on the first screen and in the Sign up box. Each choice opens its own route.", "ot": "PhonePe’s first registration screen asks where the merchant wants to accept payments: website, app or social media, or in store.", "nd": "Which products sit under each choice."}, {"f": "Soundbox page", "t": "Show the full cost on every device card", "q": "What will a Soundbox or card machine cost me?", "img": "now-soundbox", "now": "The Soundbox page title says “Price, Charges”, but no page we checked gives a device price, rental or deposit. The asterisk in “Zero*% Fee” is not explained.", "ch": "Device price, monthly rental, deposit and fee in one place, before Order Now, with the asterisk explained beside it.", "ot": "Pine Labs shows “starting at” monthly figures on its device cards, from ₹75 a month on the Mini and Mini Pro card.", "nd": "Device prices, rental, deposit and the terms behind “Zero*%”."}, {"f": "App download page", "t": "List the documents before sign-up", "q": "Which documents do I need, and can I start without GST?", "img": "now-app", "now": "Paytm has a document page that accepts a declaration of GST non-enrolment. None of the 12 public addresses we checked links to it, and it does not say whether it covers a QR code or Soundbox.", "ch": "A short “What you need” list on the shop route and beside every sign-up button, with the GST answer in one line.", "ot": "Cashfree’s gateway page answers “Can I sign up as an individual?” with yes.", "nd": "The list for each product and business type. Paytm compliance to confirm."}, {"f": "App download page", "t": "Explain what happens after the download", "q": "What will the app ask me to do?", "img": "now-app", "now": "The download page shows two store buttons on a phone. The steps exist, but on the QR page and in the Google Play listing.", "ch": "Five short steps above the store button, using wording Paytm already publishes.", "ot": "BharatPe’s QR page sets out four steps, from downloading the app to receiving the QR sticker.", "nd": "The exact order of sign-up, KYC and QR steps. Paytm compliance to confirm."}, {"f": "Sign-in screen", "t": "Say how long approval takes", "q": "How soon can I accept payments?", "img": "now-app", "now": "The sign-in screen promises “Instant Activation” on desktop, without saying which products it covers. No page we reached gives an approval time in hours or days.", "ch": "Three stages with a time against each: account, verification, first payment.", "ot": "Cashfree states 24 to 48 hours, after a background check.", "nd": "Usual times for each stage, and what may be promised before verification."}, {"f": "Contact page", "t": "Show the helpline beside sign-up", "q": "Who can I call if I get stuck?", "img": "now-app", "now": "The helpline number is on the contact page. The app download page, where a shop owner is sent, shows only the store buttons.", "ch": "The helpline number and its hours on the shop page, directly above the button that starts sign-up.", "ot": "PhonePe’s POS page offers “Get a call back”.", "nd": "Helpline hours, and which team handles new registrations."}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const scr=document.getElementById('vscr'),card=document.getElementById('vcard'),dots=document.getElementById('vdots'),secs=[...scr.querySelectorAll('.vsec')];
+dots.innerHTML=C.map((c,i)=>`<button data-i="${i}" aria-label="Change ${i+1}">${i+1}</button>`).join('')+'<span id="vcnt"></span><span style="margin-left:auto">Tap a number on the phone or here</span>';
+let a=0;
+function show(i,sc){a=(i+C.length)%C.length;const c=C[a];secs.forEach((s,j)=>s.classList.toggle('on',j===a));dots.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===a));document.getElementById('vcnt').textContent=(a+1)+' of '+C.length;
+card.innerHTML=`<div class="cg"><div><p class="k">${esc(c.f)}</p><h3>${esc(c.t)}</h3><p class="q">${esc(c.q)}</p><p class="bl"><i>Today</i>${esc(c.now)}</p><p class="bl"><i>Change</i>${esc(c.ch)}</p></div><figure><figcaption>Live page</figcaption><img src="img/${c.img}.jpg" alt="Paytm page today"></figure></div><p class="tb"><i>Other providers</i>${esc(c.ot)}</p><p class="prop">Needed from Paytm: ${esc(c.nd)}</p>`;card.scrollTop=0;
+if(sc)scr.scrollTo({top:secs[a].offsetTop-scr.offsetTop-6,behavior:'smooth'})}
+secs.forEach((s,j)=>{s.addEventListener('click',()=>{if(j!==a)show(j,true)});s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(j,true)}})});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i,true)});
+document.getElementById('vnx').onclick=()=>show(a+1,true);document.getElementById('vpv').onclick=()=>show(a-1,true);show(0,false)})();
+</script></body></html>
